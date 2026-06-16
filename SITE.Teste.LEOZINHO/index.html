@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>pix_cell — O Melhor do Brasil</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <div id="splash-screen">
+    <canvas id="particles-canvas"></canvas>
+    <div class="splash-content">
+      <div class="splash-logo">
+        <span class="logo-nova">PIX</span><span class="logo-mart">CELL</span>
+      </div>
+      <div class="splash-tagline">O melhor do Brasil, na sua tela.</div>
+      <div class="splash-loader">
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+        <span class="loader-pct" id="loader-pct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-wrapper" class="hidden">
+    <header id="main-header">
+      <div class="header-top">
+        <div class="container header-inner">
+
+          <!-- Logo -->
+          <a href="#" class="header-logo" onclick="showPage('home')">
+            <span class="logo-nova">Pix</span><span class="logo-mart">cell</span>
+          </a>
+
+          <div class="search-wrapper">
+            <div class="search-bar">
+              <input type="text" id="search-input" placeholder="Pesquise produtos, marcas e muito mais…" autocomplete="off"/>
+              <button class="search-btn" id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="search-suggestions" id="search-suggestions"></div>
+          </div>
+
+          <div class="header-actions">
+            <button class="action-btn" id="login-btn" onclick="toggleLoginModal()">
+              <i class="fas fa-user-circle"></i>
+              <span class="action-label" id="user-label">Entrar</span>
+            </button>
+            <button class="action-btn" onclick="showPage('favorites')">
+              <i class="fas fa-heart"></i>
+              <span class="action-label">Favoritos</span>
+              <span class="badge" id="fav-badge">0</span>
+            </button>
+            <button class="action-btn" onclick="showPage('cart')">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="action-label">Carrinho</span>
+              <span class="badge" id="cart-badge">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="cat-nav">
+        <div class="container cat-nav-inner">
+          <button class="cat-nav-btn" onclick="filterCategory('Eletrônicos')"><i class="fas fa-laptop"></i> Eletrônicos</button>
+          <button class="cat-nav-btn" onclick="filterCategory('Moda')"><i class="fas fa-tshirt"></i> Moda</button>
+          <button class="cat-nav-btn" onclick="filterCategory('Casa')"><i class="fas fa-couch"></i> Casa</button>
+          <button class="cat-nav-btn" onclick="filterCategory('Esportes')"><i class="fas fa-dumbbell"></i> Esportes</button>
+          <button class="cat-nav-btn" onclick="filterCategory('Beleza')"><i class="fas fa-spa"></i> Beleza</button>
+          <button class="cat-nav-btn" onclick="filterCategory('Livros')"><i class="fas fa-book"></i> Livros</button>
+          <button class="cat-nav-btn" onclick="filterCategory('Games')"><i class="fas fa-gamepad"></i> Games</button>
+          <button class="cat-nav-btn" onclick="filterCategory('Alimentos')"><i class="fas fa-apple-alt"></i> Alimentos</button>
+          <button class="cat-nav-btn" onclick="filterCategory('Bebês')"><i class="fas fa-baby"></i> Bebês</button>
+          <button class="cat-nav-btn" onclick="filterCategory('Pets')"><i class="fas fa-paw"></i> Pets</button>
+        </div>
+      </nav>
+    </header>
+
+
+    <main id="page-home" class="page active">
+
+      <section class="hero-section">
+        <div class="banner-carousel">
+          <div class="banner-track" id="banner-track">
+            <div class="banner-slide" style="background: linear-gradient(120deg,#0f2027,#203a43,#2c5364);">
+              <div class="banner-content">
+                <span class="banner-tag">⚡ Mega Oferta</span>
+                <h2>Notebooks até<br/><strong>50% OFF</strong></h2>
+                <p>Tecnologia de ponta pelo melhor preço</p>
+                <button class="banner-cta" onclick="filterCategory('Eletrônicos')">Ver Ofertas</button>
+              </div>
+              <img src="https://images.pexels.com/photos/18105/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=600" alt="Notebook"/>
+            </div>
+            <div class="banner-slide" style="background: linear-gradient(120deg,#662d8c,#ed1e79);">
+              <div class="banner-content">
+                <span class="banner-tag">👗 Nova Coleção</span>
+                <h2>Moda Verão<br/><strong>2025</strong></h2>
+                <p>As tendências que vão bombar esta temporada</p>
+                <button class="banner-cta" onclick="filterCategory('Moda')">Explorar</button>
+              </div>
+              <img src="https://images.pexels.com/photos/934070/pexels-photo-934070.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Moda"/>
+            </div>
+            <div class="banner-slide" style="background: linear-gradient(120deg,#134e5e,#71b280);">
+              <div class="banner-content">
+                <span class="banner-tag">🏠 Decor em Alta</span>
+                <h2>Sua Casa<br/><strong>Mais Linda</strong></h2>
+                <p>Móveis e decoração com frete grátis</p>
+                <button class="banner-cta" onclick="filterCategory('Casa')">Descobrir</button>
+              </div>
+              <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Casa"/>
+            </div>
+            <div class="banner-slide" style="background: linear-gradient(120deg,#f7971e,#ffd200);">
+              <div class="banner-content" style="color:#111">
+                <span class="banner-tag" style="background:#111;color:#ffd200">🏋️ Fitness</span>
+                <h2>Equipamentos<br/><strong>Esportivos</strong></h2>
+                <p>Monte sua academia em casa</p>
+                <button class="banner-cta" style="background:#111;color:#ffd200" onclick="filterCategory('Esportes')">Ver Tudo</button>
+              </div>
+              <img src="https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Esportes"/>
+            </div>
+          </div>
+          <button class="banner-prev" id="banner-prev"><i class="fas fa-chevron-left"></i></button>
+          <button class="banner-next" id="banner-next"><i class="fas fa-chevron-right"></i></button>
+          <div class="banner-dots" id="banner-dots"></div>
+        </div>
+      </section>
+
+      <section class="quick-cats section-gap">
+        <div class="container">
+          <h2 class="section-title">Categorias</h2>
+          <div class="quick-cat-grid">
+            <button class="qcat-item" onclick="filterCategory('Eletrônicos')"><div class="qcat-icon" style="background:#e8f4ff"><i class="fas fa-laptop" style="color:#1976d2"></i></div><span>Eletrônicos</span></button>
+            <button class="qcat-item" onclick="filterCategory('Moda')"><div class="qcat-icon" style="background:#fce4ec"><i class="fas fa-tshirt" style="color:#e91e63"></i></div><span>Moda</span></button>
+            <button class="qcat-item" onclick="filterCategory('Casa')"><div class="qcat-icon" style="background:#e8f5e9"><i class="fas fa-couch" style="color:#388e3c"></i></div><span>Casa</span></button>
+            <button class="qcat-item" onclick="filterCategory('Esportes')"><div class="qcat-icon" style="background:#fff8e1"><i class="fas fa-dumbbell" style="color:#f9a825"></i></div><span>Esportes</span></button>
+            <button class="qcat-item" onclick="filterCategory('Beleza')"><div class="qcat-icon" style="background:#f3e5f5"><i class="fas fa-spa" style="color:#9c27b0"></i></div><span>Beleza</span></button>
+            <button class="qcat-item" onclick="filterCategory('Livros')"><div class="qcat-icon" style="background:#e0f2f1"><i class="fas fa-book" style="color:#00796b"></i></div><span>Livros</span></button>
+            <button class="qcat-item" onclick="filterCategory('Games')"><div class="qcat-icon" style="background:#e8eaf6"><i class="fas fa-gamepad" style="color:#3949ab"></i></div><span>Games</span></button>
+            <button class="qcat-item" onclick="filterCategory('Alimentos')"><div class="qcat-icon" style="background:#fff3e0"><i class="fas fa-apple-alt" style="color:#ef6c00"></i></div><span>Alimentos</span></button>
+            <button class="qcat-item" onclick="filterCategory('Bebês')"><div class="qcat-icon" style="background:#fce4ec"><i class="fas fa-baby" style="color:#e91e63"></i></div><span>Bebês</span></button>
+            <button class="qcat-item" onclick="filterCategory('Pets')"><div class="qcat-icon" style="background:#efebe9"><i class="fas fa-paw" style="color:#5d4037"></i></div><span>Pets</span></button>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="deals-section section-gap">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">⚡ Ofertas do Dia</h2>
+              <p class="section-sub">Termina em: <span class="countdown" id="countdown">00:00:00</span></p>
+            </div>
+            <button class="see-more-btn" onclick="filterCategory('all')">Ver Todas <i class="fas fa-arrow-right"></i></button>
+          </div>
+          <div class="products-grid" id="deals-grid"></div>
+        </div>
+      </section>
+
+      <section class="featured-section section-gap">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">🔥 Mais Vendidos</h2>
+            <button class="see-more-btn" onclick="filterCategory('all')">Ver Todos <i class="fas fa-arrow-right"></i></button>
+          </div>
+          <div class="products-grid" id="featured-grid"></div>
+        </div>
+      </section>
+
+      <section class="shipping-banner section-gap">
+        <div class="container">
+          <div class="ship-inner">
+            <div class="ship-item"><i class="fas fa-truck"></i><div><strong>Frete Grátis</strong><span>Em compras acima de R$99</span></div></div>
+            <div class="ship-item"><i class="fas fa-shield-alt"></i><div><strong>Compra Segura</strong><span>Seus dados protegidos</span></div></div>
+            <div class="ship-item"><i class="fas fa-undo"></i><div><strong>30 dias</strong><span>Para trocar ou devolver</span></div></div>
+            <div class="ship-item"><i class="fas fa-headset"></i><div><strong>Suporte 24h</strong><span>Sempre à disposição</span></div></div>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="brands-section section-gap">
+        <div class="container">
+          <h2 class="section-title">Marcas Parceiras</h2>
+          <div class="brands-track">
+            <div class="brands-inner" id="brands-inner">
+              <div class="brand-chip">Samsung</div>
+              <div class="brand-chip">Apple</div>
+              <div class="brand-chip">Nike</div>
+              <div class="brand-chip">Adidas</div>
+              <div class="brand-chip">Sony</div>
+              <div class="brand-chip">LG</div>
+              <div class="brand-chip">Dell</div>
+              <div class="brand-chip">Philips</div>
+              <div class="brand-chip">Havaianas</div>
+              <div class="brand-chip">Tramontina</div>
+              <div class="brand-chip">Samsung</div>
+              <div class="brand-chip">Apple</div>
+              <div class="brand-chip">Nike</div>
+              <div class="brand-chip">Adidas</div>
+              <div class="brand-chip">Sony</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="all-products-section section-gap">
+        <div class="container">
+          <h2 class="section-title">🛍️ Produtos em Destaque</h2>
+          <div class="products-grid" id="all-products-grid"></div>
+          <div class="load-more-wrap">
+            <button class="load-more-btn" id="load-more-btn" onclick="loadMore()">Carregar mais produtos <i class="fas fa-chevron-down"></i></button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <main id="page-catalog" class="page">
+      <div class="container catalog-layout">
+        <!-- Filters -->
+        <aside class="filter-sidebar">
+          <h3>Filtros</h3>
+          <div class="filter-group">
+            <label class="filter-label">Categoria</label>
+            <div class="filter-options" id="cat-filter-options"></div>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Preço</label>
+            <div class="price-range">
+              <input type="range" id="price-range" min="0" max="5000" value="5000" oninput="filterByPrice(this.value)"/>
+              <span>Até R$ <span id="price-display">5000</span></span>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Avaliação</label>
+            <div class="filter-options">
+              <label><input type="checkbox" onchange="filterByRating(5)"/> ★★★★★ (5)</label>
+              <label><input type="checkbox" onchange="filterByRating(4)"/> ★★★★☆ (4+)</label>
+              <label><input type="checkbox" onchange="filterByRating(3)"/> ★★★☆☆ (3+)</label>
+            </div>
+          </div>
+        </aside>
+
+        <div class="catalog-main">
+          <div class="catalog-header">
+            <h2 id="catalog-title">Todos os Produtos</h2>
+            <div class="catalog-sort">
+              <select id="sort-select" onchange="sortProducts(this.value)">
+                <option value="relevance">Relevância</option>
+                <option value="price-asc">Menor Preço</option>
+                <option value="price-desc">Maior Preço</option>
+                <option value="rating">Melhor Avaliação</option>
+              </select>
+            </div>
+          </div>
+          <div class="products-grid" id="catalog-grid"></div>
+          <div id="no-results" class="no-results hidden">
+            <i class="fas fa-search"></i>
+            <p>Nenhum produto encontrado.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <main id="page-product" class="page">
+      <div class="container product-layout">
+        <div class="product-gallery">
+          <div class="product-main-img-wrap">
+            <img id="prod-main-img" src="" alt="Produto"/>
+          </div>
+          <div class="product-thumbs" id="prod-thumbs"></div>
+        </div>
+        <div class="product-details">
+          <span class="prod-category" id="prod-cat"></span>
+          <h1 id="prod-name"></h1>
+          <div class="prod-stars" id="prod-stars"></div>
+          <div class="prod-price-block">
+            <span class="prod-old-price" id="prod-old-price"></span>
+            <span class="prod-price" id="prod-price"></span>
+            <span class="prod-discount" id="prod-discount"></span>
+          </div>
+          <div class="pix-box" id="pix-box">
+            <i class="fas fa-qrcode"></i>
+            <div>
+              <strong id="pix-value"></strong>
+              <span>no PIX — <span id="pix-savings"></span> de desconto</span>
+            </div>
+          </div>
+          <div class="prod-installments" id="prod-installments"></div>
+          <div class="prod-description" id="prod-description"></div>
+          <div class="prod-qty">
+            <label>Quantidade:</label>
+            <div class="qty-control">
+              <button onclick="changeQty(-1)">−</button>
+              <span id="qty-display">1</span>
+              <button onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+          <div class="prod-actions">
+            <button class="btn-buy-now" onclick="buyNow()"><i class="fas fa-bolt"></i> Comprar Agora</button>
+            <button class="btn-add-cart" onclick="addCurrentToCart()"><i class="fas fa-cart-plus"></i> Adicionar ao Carrinho</button>
+            <button class="btn-fav" id="btn-fav-prod" onclick="toggleFavProduct()"><i class="fas fa-heart"></i></button>
+          </div>
+          <div class="shipping-estimate">
+            <i class="fas fa-truck"></i>
+            <span>Frete Grátis para todo o Brasil neste produto!</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container related-section">
+        <h2 class="section-title">Produtos Relacionados</h2>
+        <div class="products-grid" id="related-grid"></div>
+      </div>
+    </main>
+
+    <main id="page-cart" class="page">
+      <div class="container cart-layout">
+        <div class="cart-items-col">
+          <h2>Meu Carrinho</h2>
+          <div id="cart-list"></div>
+          <div id="cart-empty" class="cart-empty hidden">
+            <i class="fas fa-shopping-cart"></i>
+            <p>Seu carrinho está vazio.</p>
+            <button onclick="showPage('home')">Continuar Comprando</button>
+          </div>
+        </div>
+        <div class="cart-summary-col">
+          <div class="cart-summary">
+            <h3>Resumo do Pedido</h3>
+            <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">R$ 0,00</span></div>
+            <div class="summary-row"><span>Frete</span><span class="free-ship">Grátis</span></div>
+            <div class="summary-row pix-row">
+              <span>🔑 Desconto PIX (5%)</span><span id="pix-discount-total">- R$ 0,00</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row total-row"><span>Total</span><span id="cart-total">R$ 0,00</span></div>
+            <button class="checkout-btn" onclick="showPage('checkout')"><i class="fas fa-lock"></i> Finalizar Compra</button>
+            <div class="pix-promo"><i class="fas fa-qrcode"></i> Pague com PIX e economize 5%!</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <main id="page-checkout" class="page">
+      <div class="container checkout-layout">
+        <div class="checkout-form-col">
+          <div class="checkout-steps">
+            <div class="step active" id="step-1-tab">1. Dados</div>
+            <div class="step" id="step-2-tab">2. Pagamento</div>
+            <div class="step" id="step-3-tab">3. Confirmação</div>
+          </div>
+
+
+          <div id="checkout-step-1" class="checkout-step active">
+            <h2>Dados de Entrega</h2>
+            <div class="form-grid">
+              <div class="form-group full"><label>Nome Completo</label><input type="text" id="ck-name" placeholder="Seu nome"/></div>
+              <div class="form-group full"><label>E-mail</label><input type="email" id="ck-email" placeholder="email@exemplo.com"/></div>
+              <div class="form-group"><label>CEP</label><input type="text" id="ck-cep" placeholder="00000-000"/></div>
+              <div class="form-group"><label>Telefone</label><input type="text" id="ck-phone" placeholder="(11) 99999-9999"/></div>
+              <div class="form-group full"><label>Endereço</label><input type="text" id="ck-address" placeholder="Rua, número"/></div>
+              <div class="form-group"><label>Bairro</label><input type="text" id="ck-neigh" placeholder="Bairro"/></div>
+              <div class="form-group"><label>Cidade</label><input type="text" id="ck-city" placeholder="Cidade"/></div>
+              <div class="form-group"><label>Estado</label><input type="text" id="ck-state" placeholder="UF"/></div>
+            </div>
+            <button class="next-step-btn" onclick="goStep(2)">Continuar <i class="fas fa-arrow-right"></i></button>
+          </div>
+
+          <div id="checkout-step-2" class="checkout-step">
+            <h2>Forma de Pagamento</h2>
+            <div class="payment-options">
+              <label class="pay-option" id="opt-pix">
+                <input type="radio" name="payment" value="pix" onchange="selectPayment('pix')" checked/>
+                <i class="fas fa-qrcode"></i>
+                <div><strong>PIX</strong><span>5% de desconto + aprovação imediata</span></div>
+              </label>
+              <label class="pay-option" id="opt-card">
+                <input type="radio" name="payment" value="card" onchange="selectPayment('card')"/>
+                <i class="fas fa-credit-card"></i>
+                <div><strong>Cartão de Crédito</strong><span>Parcele em até 12x sem juros</span></div>
+              </label>
+              <label class="pay-option" id="opt-boleto">
+                <input type="radio" name="payment" value="boleto" onchange="selectPayment('boleto')"/>
+                <i class="fas fa-barcode"></i>
+                <div><strong>Boleto</strong><span>Vencimento em 3 dias úteis</span></div>
+              </label>
+            </div>
+
+            <div id="pix-panel" class="pix-panel">
+              <div class="pix-qr-wrap">
+                <div class="pix-qr-fake">
+                  <div class="pix-qr-inner">
+                    <i class="fas fa-qrcode"></i>
+                    <p>QR Code PIX</p>
+                  </div>
+                </div>
+                <div class="pix-info">
+                  <p>Valor a pagar (com 5% OFF):</p>
+                  <strong id="pix-final-value">R$ 0,00</strong>
+                  <p style="margin-top:12px;font-size:13px;color:#666">Chave PIX Aleatória:</p>
+                  <div class="pix-key-box">
+                    <code id="pix-random-key"></code>
+                    <button onclick="copyPixKey()"><i class="fas fa-copy"></i></button>
+                  </div>
+                  <p style="margin-top:8px;font-size:12px;color:#999">Copie a chave ou escaneie o QR Code no seu banco.</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="card-panel" class="card-panel hidden">
+              <div class="form-grid">
+                <div class="form-group full"><label>Número do Cartão</label><input type="text" placeholder="0000 0000 0000 0000" maxlength="19"/></div>
+                <div class="form-group full"><label>Nome no Cartão</label><input type="text" placeholder="Como aparece no cartão"/></div>
+                <div class="form-group"><label>Validade</label><input type="text" placeholder="MM/AA" maxlength="5"/></div>
+                <div class="form-group"><label>CVV</label><input type="text" placeholder="123" maxlength="3"/></div>
+                <div class="form-group full">
+                  <label>Parcelas</label>
+                  <select id="installments-select"></select>
+                </div>
+              </div>
+            </div>
+
+
+            <div id="boleto-panel" class="boleto-panel hidden">
+              <p>O boleto será gerado ao confirmar o pedido.</p>
+              <p>Prazo de pagamento: <strong>3 dias úteis</strong></p>
+            </div>
+
+            <div class="step-btns">
+              <button class="back-step-btn" onclick="goStep(1)"><i class="fas fa-arrow-left"></i> Voltar</button>
+              <button class="next-step-btn" onclick="goStep(3)">Confirmar <i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+          <!-- Step 3: Confirm -->
+          <div id="checkout-step-3" class="checkout-step">
+            <div class="order-success">
+              <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+              <h2>Pedido Realizado! 🎉</h2>
+              <p>Obrigado pela sua compra. Seu pedido foi confirmado com sucesso.</p>
+              <div class="order-number" id="order-number"></div>
+              <button class="track-btn" onclick="showPage('orders')"><i class="fas fa-box"></i> Acompanhar Pedido</button>
+              <button class="back-home-btn" onclick="showPage('home')">Continuar Comprando</button>
+            </div>
+          </div>
+        </div>
+        <div class="checkout-summary-col">
+          <div class="cart-summary">
+            <h3>Seu Pedido</h3>
+            <div id="checkout-items-list"></div>
+            <div class="summary-divider"></div>
+            <div class="summary-row"><span>Subtotal</span><span id="ck-subtotal">R$ 0,00</span></div>
+            <div class="summary-row"><span>Frete</span><span class="free-ship">Grátis</span></div>
+            <div class="summary-row pix-row" id="ck-pix-row"><span>Desc. PIX 5%</span><span id="ck-pix-disc">- R$ 0,00</span></div>
+            <div class="summary-divider"></div>
+            <div class="summary-row total-row"><span>Total</span><span id="ck-total">R$ 0,00</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <main id="page-favorites" class="page">
+      <div class="container">
+        <h2 class="page-title">❤️ Meus Favoritos</h2>
+        <div class="products-grid" id="favorites-grid"></div>
+        <div id="fav-empty" class="cart-empty hidden">
+          <i class="fas fa-heart"></i>
+          <p>Nenhum favorito ainda.</p>
+          <button onclick="showPage('home')">Explorar Produtos</button>
+        </div>
+      </div>
+    </main>
+
+    <main id="page-orders" class="page">
+      <div class="container">
+        <h2 class="page-title">📦 Meus Pedidos</h2>
+        <div id="orders-list"></div>
+        <div id="orders-empty" class="cart-empty hidden">
+          <i class="fas fa-box-open"></i>
+          <p>Nenhum pedido ainda.</p>
+          <button onclick="showPage('home')">Começar a Comprar</button>
+        </div>
+      </div>
+    </main>
+
+    <main id="page-account" class="page">
+      <div class="container account-layout">
+        <div class="account-sidebar">
+          <div class="account-avatar"><i class="fas fa-user-circle"></i></div>
+          <div class="account-name" id="account-name-display">Usuário</div>
+          <div class="account-email" id="account-email-display"></div>
+          <nav class="account-nav">
+            <button class="acc-nav-btn active" onclick="switchAccountTab('profile')"><i class="fas fa-user"></i> Perfil</button>
+            <button class="acc-nav-btn" onclick="showPage('orders')"><i class="fas fa-box"></i> Pedidos</button>
+            <button class="acc-nav-btn" onclick="showPage('favorites')"><i class="fas fa-heart"></i> Favoritos</button>
+            <button class="acc-nav-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Sair</button>
+          </nav>
+        </div>
+        <div class="account-content">
+          <div id="tab-profile" class="account-tab active">
+            <h2>Meus Dados</h2>
+            <div class="form-grid">
+              <div class="form-group full"><label>Nome</label><input type="text" id="acc-name" placeholder="Seu nome"/></div>
+              <div class="form-group full"><label>E-mail</label><input type="email" id="acc-email" placeholder="email@exemplo.com" readonly/></div>
+              <div class="form-group"><label>Telefone</label><input type="text" id="acc-phone" placeholder="(11) 99999-9999"/></div>
+              <div class="form-group"><label>CPF</label><input type="text" id="acc-cpf" placeholder="000.000.000-00"/></div>
+            </div>
+            <button class="save-profile-btn" onclick="saveProfile()">Salvar Alterações</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer id="main-footer">
+      <div class="container footer-inner">
+        <div class="footer-col">
+          <div class="footer-logo"><span class="logo-nova">Pix</span><span class="logo-mart">Cell</span></div>
+          <p>O maior marketplace do Brasil. Qualidade, segurança e as melhores ofertas para você.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Institucional</h4>
+          <ul>
+            <li><a href="#">Sobre nós</a></li>
+            <li><a href="#">Trabalhe conosco</a></li>
+            <li><a href="#">Imprensa</a></li>
+            <li><a href="#">Sustentabilidade</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Atendimento</h4>
+          <ul>
+            <li><a href="#">Central de Ajuda</a></li>
+            <li><a href="#">Trocas e Devoluções</a></li>
+            <li><a href="#">Rastrear Pedido</a></li>
+            <li><a href="#">Fale Conosco</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Pagamento</h4>
+          <div class="payment-icons">
+            <div class="pay-icon">PIX</div>
+            <div class="pay-icon">Visa</div>
+            <div class="pay-icon">MC</div>
+            <div class="pay-icon">Elo</div>
+            <div class="pay-icon">Boleto</div>
+          </div>
+          <h4 style="margin-top:16px">Segurança</h4>
+          <div class="security-badge"><i class="fas fa-lock"></i> Site Seguro SSL</div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container">
+          <p>© 2026 NovaMart. Todos os direitos reservados.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="login-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <button class="modal-close" onclick="toggleLoginModal()"><i class="fas fa-times"></i></button>
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="tab-login-btn" onclick="switchAuthTab('login')">Entrar</button>
+        <button class="modal-tab" id="tab-register-btn" onclick="switchAuthTab('register')">Cadastrar</button>
+      </div>
+
+      <div id="form-login" class="auth-form active">
+        <h2>Bem-vindo de volta!</h2>
+        <div class="form-group"><label>E-mail</label><input type="email" id="login-email" placeholder="email@exemplo.com"/></div>
+        <div class="form-group"><label>Senha</label><input type="password" id="login-pass" placeholder="Sua senha"/></div>
+        <div id="login-error" class="auth-error hidden"></div>
+        <button class="auth-submit-btn" onclick="doLogin()">Entrar <i class="fas fa-arrow-right"></i></button>
+        <p class="auth-switch">Não tem conta? <a onclick="switchAuthTab('register')">Cadastre-se</a></p>
+      </div>
+
+      <div id="form-register" class="auth-form">
+        <h2>Criar Conta</h2>
+        <div class="form-group"><label>Nome Completo</label><input type="text" id="reg-name" placeholder="Seu nome"/></div>
+        <div class="form-group"><label>E-mail</label><input type="email" id="reg-email" placeholder="email@exemplo.com"/></div>
+        <div class="form-group"><label>Senha</label><input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres"/></div>
+        <div class="form-group"><label>Confirmar Senha</label><input type="password" id="reg-pass2" placeholder="Repita a senha"/></div>
+        <div id="reg-error" class="auth-error hidden"></div>
+        <button class="auth-submit-btn" onclick="doRegister()">Criar Conta <i class="fas fa-arrow-right"></i></button>
+        <p class="auth-switch">Já tem conta? <a onclick="switchAuthTab('login')">Entrar</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
